@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Estimate how long an STL file will take to print on a selection of popular 3D printers."
+    />
+    <title>LayerLens | STL Print Time Estimator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="LayerLens home">
+        <span class="brand-mark">
+          <span></span><span></span><span></span>
+        </span>
+        <span>Layer<span>Lens</span></span>
+      </a>
+      <p>STL print time estimator</p>
+      <a class="github-link" href="https://github.com/" target="_blank" rel="noreferrer">
+        Open source
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 17 17 7m-8 0h8v8" />
+        </svg>
+      </a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow"><span></span> Plan the print before you slice</p>
+        <h1>From STL to <em>ETA.</em></h1>
+        <p class="hero-copy">
+          Drop in your model, choose your machine, and get a practical print-time
+          estimate in seconds. Your model stays in your browser.
+        </p>
+      </section>
+
+      <section class="workspace" aria-label="Print time estimator">
+        <div class="control-panel">
+          <div class="panel-heading">
+            <p class="step-number">01</p>
+            <div>
+              <p class="label">Model file</p>
+              <h2>Upload your STL</h2>
+            </div>
+          </div>
+
+          <label class="dropzone" id="dropzone" for="file-input">
+            <input id="file-input" type="file" accept=".stl,model/stl" />
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M24 31V13m0 0-7 7m7-7 7 7M13 29v6a4 4 0 0 0 4 4h14a4 4 0 0 0 4-4v-6" />
+            </svg>
+            <strong id="drop-title">Choose an STL file</strong>
+            <span id="drop-copy">or drag and drop it here</span>
+          </label>
+
+          <div class="divider"></div>
+
+          <div class="panel-heading compact">
+            <p class="step-number">02</p>
+            <div>
+              <p class="label">Print setup</p>
+              <h2>Dial in the estimate</h2>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>3D printer</span>
+            <select id="printer-select"></select>
+          </label>
+
+          <div class="range-field">
+            <div class="range-heading">
+              <label for="layer-height">Layer height</label>
+              <output id="layer-output" for="layer-height">0.20 mm</output>
+            </div>
+            <input
+              id="layer-height"
+              type="range"
+              min="0.08"
+              max="0.32"
+              step="0.02"
+              value="0.20"
+            />
+            <div class="range-scale"><span>Fine</span><span>Balanced</span><span>Draft</span></div>
+          </div>
+
+          <div class="info-card">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 10v6m0-9h.01" />
+            </svg>
+            <p>
+              This is a planning estimate. A slicer will give the final time after
+              accounting for supports, infill, acceleration, and your profile.
+            </p>
+          </div>
+        </div>
+
+        <div class="results-panel">
+          <div class="preview-wrap">
+            <div class="preview-topline">
+              <p>Model preview</p>
+              <span id="file-status">Waiting for STL</span>
+            </div>
+            <canvas id="model-preview" width="780" height="520"></canvas>
+            <div class="empty-state" id="empty-state">
+              <div class="empty-cube">
+                <span></span><span></span><span></span>
+              </div>
+              <p>Your model preview will appear here</p>
+            </div>
+            <p class="preview-note">Interactive wireframe preview</p>
+          </div>
+
+          <div class="estimate-card">
+            <div class="estimate-primary">
+              <p class="label">Estimated print time</p>
+              <p class="estimate-time" id="estimate-time">--<small>h</small> --<small>m</small></p>
+              <p class="estimate-detail" id="estimate-detail">Upload an STL file to calculate your estimate.</p>
+            </div>
+            <div class="metric-grid">
+              <div>
+                <p>Model size</p>
+                <strong id="model-size">-- × -- × --</strong>
+              </div>
+              <div>
+                <p>Layer count</p>
+                <strong id="layer-count">--</strong>
+              </div>
+              <div>
+                <p>Model volume</p>
+                <strong id="model-volume">-- cm³</strong>
+              </div>
+              <div>
+                <p>Printer speed</p>
+                <strong id="printer-speed">-- mm/s</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>LayerLens <span>•</span> local-first STL estimation</p>
+      <p>Files are processed on your device</p>
+    </footer>
+
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>
+
